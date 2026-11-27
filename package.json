@@ -1,0 +1,27 @@
+{
+  "name": "ebridge-landing-page",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "verify:static": "node scripts/verify-static.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "next": "15.5.29",
+    "react": "19.1.8",
+    "react-dom": "19.1.8"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "3.3.3",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "9.39.4",
+    "eslint-config-next": "15.5.29",
+    "typescript": "^5.9.3"
+  }
+}
