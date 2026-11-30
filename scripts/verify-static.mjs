@@ -4,20 +4,49 @@ import { dirname, join, relative, resolve } from 'node:path';
 
 const output = resolve('out');
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
-const pages = ['index.html', '404.html'];
-const required = [
-  'eBridge services suspended',
+const content = JSON.parse(readFileSync('src/content/home.json', 'utf8'));
+const requiredPages = ['index.html', '404.html'];
+const allowedPages = new Set([...requiredPages, '404/index.html']);
+const navigationLinks = [...content.navigation, ...content.footerGroups].flatMap(({ links }) => links);
+const externalLinks = new Set(
+  [...navigationLinks, ...content.openSource, ...content.socials, ...content.partners.items]
+    .map(({ url }) => url)
+    .filter((url) => url?.startsWith('https://')),
+);
+assert.deepEqual(
+  [content.features.items.length, content.chains.items.length, content.partners.items.length],
+  [3, 5, 8],
+  'original homepage content count changed',
+);
+const oldServices = /(?:^|[./])(?:app|cms|testcms|form|api)\.ebridge\.exchange(?:[/:?#]|$)/i;
+const bannedControls = /<(?:form|button|input|select|textarea|iframe|object|embed)\b|Launch App|Start Bridging|Connect Wallet/i;
+const noticeText = [
+  'Our hosted cross-chain service is suspended.',
+  'Official hosted cross-chain service suspended',
   'Due to a security incident and ongoing security risks',
-  'Do not initiate any cross-chain transfers',
-  'eBridge 服务已暂停',
-  '因安全事件及持续安全风险',
-  '请勿继续发起跨链转账',
+  'Do not initiate transfers through the official eBridge service.',
+  'Do not rely on the former hosted backend.',
 ];
 
-function verifyUrl(url, file) {
+function checkUrl(rawUrl, file, ids, isAnchor = false) {
+  const url = rawUrl.replaceAll('&amp;', '&');
+  assert.doesNotMatch(url, oldServices, `${file}: old service URL ${url}`);
+
+  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(url)) {
+    assert.ok(isAnchor && externalLinks.has(url), `${file}: unexpected external URL ${url}`);
+    return;
+  }
+  if (url.startsWith('#')) {
+    assert.ok(isAnchor && ids.has(url.slice(1)), `${file}: unknown fragment ${url}`);
+    return;
+  }
+
   const path = url.split(/[?#]/)[0];
-  assert.doesNotMatch(path, /^(?:[a-z]+:|\/\/)/i, `${file}: external URL ${url}`);
-  if (!path) return;
+  assert.ok(path, `${file}: empty URL target ${url}`);
+  if (isAnchor) {
+    assert.equal(url, `${basePath}/`, `${file}: unexpected internal link ${url}`);
+    return;
+  }
   assert.ok(!path.startsWith('/') || path.startsWith(`${basePath}/`), `${file}: incorrect base path ${url}`);
   const target = path.startsWith('/') ? join(output, path.slice(basePath.length)) : resolve(dirname(file), path);
   assert.ok(target.startsWith(`${output}/`) && existsSync(target), `${file}: missing local file ${url}`);
@@ -26,32 +55,54 @@ function verifyUrl(url, file) {
 const files = readdirSync(output, { recursive: true, withFileTypes: true })
   .filter((entry) => entry.isFile())
   .map((entry) => join(entry.parentPath ?? entry.path, entry.name));
-const htmlFiles = files.filter((file) => file.endsWith('.html'));
-const allowed = [...pages, '404/index.html'];
-for (const page of pages) assert.ok(existsSync(join(output, page)), `missing ${page}`);
 
-for (const file of htmlFiles) {
-  assert.ok(allowed.includes(relative(output, file)), `unexpected exported page ${file}`);
-  const html = readFileSync(file, 'utf8');
-  for (const message of required) assert.ok(html.includes(message), `${file}: missing ${message}`);
-  assert.doesNotMatch(html, /<(?:a|form|button|input|select|textarea)\b|Launch App|Start Bridging|app\.ebridge\.exchange|cms\.ebridge\.exchange/i);
-  for (const [, url] of html.matchAll(/(?:src|href)="([^"#]+)"/g)) verifyUrl(url, file);
-  for (const [, sourceSet] of html.matchAll(/srcSet="([^"]+)"/gi)) {
-    for (const item of sourceSet.split(',')) verifyUrl(item.trim().split(/\s+/)[0], file);
+for (const page of requiredPages) assert.ok(existsSync(join(output, page)), `missing ${page}`);
+for (const file of files.filter((path) => path.endsWith('.html'))) {
+  const page = relative(output, file);
+  assert.ok(allowedPages.has(page), `unexpected route ${page}`);
+  const markup = readFileSync(file, 'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, (script) =>
+    script.slice(0, script.indexOf('>') + 1));
+  assert.match(markup, /<html lang="en">/);
+  assert.doesNotMatch(markup, bannedControls);
+  for (const text of noticeText) assert.ok(markup.includes(text), `${page}: missing ${text}`);
+  const ids = new Set(Array.from(markup.matchAll(/\bid="([^"]+)"/g), ([, id]) => id));
+
+  for (const tag of markup.matchAll(/<([a-z][a-z0-9-]*)\b[^>]*>/gi)) {
+    for (const [, attribute, url] of tag[0].matchAll(/\s(src|href|srcset|poster|action)="([^"]+)"/gi)) {
+      const candidates = attribute.toLowerCase() === 'srcset'
+        ? url.split(',').map((item) => item.trim().split(/\s+/)[0])
+        : [url];
+      for (const candidate of candidates) {
+        checkUrl(candidate, file, ids, tag[1] === 'a' && attribute === 'href');
+      }
+    }
+  }
+
+  if (page === 'index.html') {
+    const sectionIds = ['hero-title', 'features-title', 'chains-title', 'mechanisms-title', 'partners-title'];
+    for (const id of sectionIds) assert.ok(ids.has(id), `home: missing ${id}`);
+    for (const { title } of [content.mechanisms.cross, content.mechanisms.liquidity, ...content.features.items]) {
+      assert.ok(markup.includes(title), `home: missing ${title}`);
+    }
+    for (const { name } of [...content.chains.items, ...content.partners.items]) {
+      assert.ok(markup.includes(name), `home: missing ${name}`);
+    }
+    for (const url of externalLinks) assert.ok(markup.includes(`href="${url}"`), `home: missing ${url}`);
+  } else {
+    assert.match(markup, /Return to the eBridge website/);
   }
 }
 
-for (const file of files.filter((file) => file.endsWith('.css'))) {
-  const css = readFileSync(file, 'utf8');
-  for (const [, url] of css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) verifyUrl(url, file);
+for (const file of files.filter((path) => /\.(?:html|js|css|txt)$/.test(path))) {
+  assert.doesNotMatch(readFileSync(file, 'utf8'), oldServices, `${file}: legacy service URL in export`);
 }
 
-for (const asset of ['logo.png', 'footer-logo.png', 'hero-background.png', 'favicon.png']) {
-  assert.ok(existsSync(join(output, 'brand', asset)), `missing ${asset}`);
+for (const file of files.filter((path) => path.endsWith('.css'))) {
+  const css = readFileSync(file, 'utf8');
+  assert.doesNotMatch(css, /@import\s+(?!url\()/i);
+  for (const [, url] of css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) checkUrl(url, file, new Set());
 }
-for (const font of ['Poppins-Regular.ttf', 'Poppins-Medium.ttf', 'Poppins-Bold.ttf']) {
-  assert.ok(existsSync(join(output, 'font', font)), `missing ${font}`);
-}
+
 assert.ok(existsSync(join(output, '.nojekyll')), 'missing .nojekyll');
 assert.ok(!existsSync(join(output, 'api')), 'unexpected exported API');
-console.log(`Verified home, 404, local assets, no bridge entries (base path: ${basePath || '/'})`);
+console.log(`Verified English homepage, 404, restored content and ${externalLinks.size} external links (base path: ${basePath || '/'})`);

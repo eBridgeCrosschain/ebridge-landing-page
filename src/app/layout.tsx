@@ -1,13 +1,11 @@
 import type { Metadata } from 'next';
+import { assetPath } from '../content/paths';
 import './globals.css';
-import { notice } from './notice';
-
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 export const metadata: Metadata = {
-  title: 'eBridge | Service Suspended',
-  description: `${notice.description} ${notice.instruction}`,
-  icons: { icon: `${basePath}/brand/favicon.png` },
+  title: 'eBridge | Cross-Chain Project and Service Status',
+  description: 'Explore the eBridge open-source cross-chain project, documentation, audit reports, and official service status.',
+  icons: { icon: assetPath('/brand/favicon.png') },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

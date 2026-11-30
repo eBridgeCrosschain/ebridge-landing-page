@@ -1,0 +1,242 @@
+{
+  "navigation": [
+    {
+      "title": "Help Center",
+      "links": [
+        {
+          "label": "Documentation",
+          "url": "https://ebridge-exchange.gitbook.io/docs/about-ebridge/introduction"
+        },
+        {
+          "label": "FAQ",
+          "url": "https://ebridge-exchange.gitbook.io/docs/faq"
+        },
+        {
+          "label": "Support",
+          "url": "#support"
+        }
+      ]
+    },
+    {
+      "title": "Audit Report",
+      "links": [
+        {
+          "label": "aelf",
+          "url": "https://github.com/Zellic/publications/blob/master/eBridge%20AElf%20Bridge%20-%20Zellic%20Audit%20Report.pdf"
+        },
+        {
+          "label": "EVM",
+          "url": "https://github.com/Zellic/publications/blob/master/eBridge%20Ethereum%20Bridge%20-%20Zellic%20Audit%20Report.pdf"
+        }
+      ]
+    },
+    {
+      "title": "Community",
+      "links": [
+        {
+          "label": "X",
+          "url": "https://x.com/eBridge_Web3"
+        },
+        {
+          "label": "Telegram",
+          "url": "https://t.me/eBridge_official"
+        }
+      ]
+    }
+  ],
+  "footerGroups": [
+    {
+      "title": "Help Center",
+      "links": [
+        {
+          "label": "Documentation",
+          "url": "https://ebridge-exchange.gitbook.io/docs/about-ebridge/introduction"
+        },
+        {
+          "label": "FAQ",
+          "url": "https://ebridge-exchange.gitbook.io/docs/faq"
+        },
+        {
+          "label": "Support",
+          "url": "#support"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Terms of Service",
+          "url": "https://ebridge-exchange.gitbook.io/docs/more-information/terms-of-service"
+        },
+        {
+          "label": "Privacy Policy",
+          "url": "https://ebridge-exchange.gitbook.io/docs/more-information/privacy-policy"
+        }
+      ]
+    }
+  ],
+  "socials": [
+    {
+      "label": "X",
+      "url": "https://x.com/eBridge_Web3",
+      "icon": "/brand/site/x.svg",
+      "activeIcon": "/brand/site/x-hover.svg"
+    },
+    {
+      "label": "Telegram",
+      "url": "https://t.me/eBridge_official",
+      "icon": "/brand/site/telegram.svg",
+      "activeIcon": "/brand/site/telegram-hover.svg"
+    }
+  ],
+  "hero": {
+    "title": "Seamless Cross-Chain Connectivity for a Decentralized Future",
+    "description": "The first decentralized cross-chain bridge in the aelf ecosystem, designed to make asset transfers across networks easier."
+  },
+  "features": {
+    "title": "Empowering aelf and Enriching Web3",
+    "description": "eBridge is designed to connect aelf to leading blockchains and support decentralized asset transfers through an intuitive interface.",
+    "items": [
+      {
+        "title": "Security",
+        "description": "The bridge design incorporates testing and monitoring to help identify security issues.",
+        "icon": "/brand/site/feature-1.svg"
+      },
+      {
+        "title": "High Decentralisation",
+        "description": "The bridge architecture uses decentralized nodes on aelf, Ethereum, and BNB Smart Chain to help protect data integrity across networks.",
+        "icon": "/brand/site/feature-2.svg"
+      },
+      {
+        "title": "Easy Integration",
+        "description": "eBridge provides tools for projects and dApps to integrate cross-chain functionality without building a custom bridge.",
+        "icon": "/brand/site/feature-3.svg"
+      }
+    ]
+  },
+  "chains": {
+    "title": "Supported Chains",
+    "items": [
+      {
+        "name": "aelf Chain",
+        "icon": "/brand/site/aelfChain.svg"
+      },
+      {
+        "name": "Ethereum",
+        "icon": "/brand/site/ethereumChain.svg"
+      },
+      {
+        "name": "Binance Smart Chain",
+        "icon": "/brand/site/bnbChain.svg"
+      },
+      {
+        "name": "Base",
+        "icon": "/brand/site/baseChain.svg"
+      },
+      {
+        "name": "TON",
+        "icon": "/brand/site/tonChain.svg"
+      }
+    ],
+    "description": "Networks supported by the eBridge project. The official hosted bridge is suspended."
+  },
+  "mechanisms": {
+    "title": "eBridge Working Mechanism",
+    "description": "How the eBridge protocol handles transfers between EVM chains and aelf, and how its token pools provide liquidity.",
+    "bulletIcon": "/brand/site/list-check.png",
+    "cross": {
+      "title": "Cross-Chain Mechanism",
+      "image": "/brand/site/cross-chain.png",
+      "description": [
+        "The bridge contract locks tokens on the source chain (EVM or aelf).",
+        "Oracles verify the transfer. The EVM side requires more than two-thirds of oracles to confirm, while aelf requires confirmation from all oracles.",
+        "After confirmation, the bridge contract on the target chain releases tokens at a 1:1 ratio."
+      ]
+    },
+    "liquidity": {
+      "title": "Token Pool Liquidity Mechanism",
+      "image": "/brand/site/liquidity.png",
+      "description": [
+        "Token pools are designed to accept deposits that provide liquidity for transfers.",
+        "The protocol allocates transaction fees to liquidity providers.",
+        "The token pool is designed to reduce slippage."
+      ]
+    }
+  },
+  "partners": {
+    "title": "Ecosystem Partners",
+    "items": [
+      {
+        "name": "Portkey",
+        "url": null,
+        "image": "/brand/site/portkey.png",
+        "hoverImage": "/brand/site/portkey-color.png"
+      },
+      {
+        "name": "Awaken",
+        "url": null,
+        "image": "/brand/site/awaken.png",
+        "hoverImage": "/brand/site/awaken-color.png"
+      },
+      {
+        "name": "ETransfer",
+        "url": "https://etransfer.exchange/",
+        "image": "/brand/site/etransfer.png",
+        "hoverImage": "/brand/site/etransfer-color.png"
+      },
+      {
+        "name": "eForest",
+        "url": "https://www.eforest.finance/",
+        "image": "/brand/site/forest.png",
+        "hoverImage": "/brand/site/forest-color.png"
+      },
+      {
+        "name": "Schrödinger",
+        "url": null,
+        "image": "/brand/site/schrodinger.png",
+        "hoverImage": "/brand/site/schrodinger-color.png"
+      },
+      {
+        "name": "TomorrowDAO",
+        "url": "https://tmrwdao.com/",
+        "image": "/brand/site/tmrwdao.png",
+        "hoverImage": "/brand/site/tmrwdao-color.png"
+      },
+      {
+        "name": "AeFinder",
+        "url": "https://aefinder.io/",
+        "image": "/brand/site/aefinder.png",
+        "hoverImage": "/brand/site/aefinder-color.png"
+      },
+      {
+        "name": "aelfScan",
+        "url": "https://aelfscan.io/",
+        "image": "/brand/site/aelfscan.png",
+        "hoverImage": "/brand/site/aelfscan-color.png"
+      }
+    ]
+  },
+  "openSource": [
+    {
+      "label": "GitHub organization",
+      "url": "https://github.com/eBridgeCrosschain"
+    },
+    {
+      "label": "Bridge web application",
+      "url": "https://github.com/eBridgeCrosschain/ebridge-web"
+    },
+    {
+      "label": "aelf bridge contracts",
+      "url": "https://github.com/eBridgeCrosschain/ebridge-contracts.aelf"
+    },
+    {
+      "label": "Ethereum bridge contracts",
+      "url": "https://github.com/eBridgeCrosschain/ebridge-contracts.ethereum"
+    },
+    {
+      "label": "TON bridge contracts",
+      "url": "https://github.com/eBridgeCrosschain/ebridge-contracts.ton"
+    }
+  ]
+}

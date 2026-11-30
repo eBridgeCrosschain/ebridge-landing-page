@@ -1,6 +1,6 @@
 # eBridge service suspension notice
 
-The original eBridge website at `ebridge.exchange` supplied the brand colors, Poppins fonts, logo, favicon and bridge illustration. The deployed site displays an English and Chinese security-suspension notice and has no transaction or wallet entry points. All deep links use the exported `404.html` on GitHub Pages, which displays the same notice.
+This static site preserves the English eBridge project homepage and adds a standing notice about the suspension of the official hosted cross-chain service. Documentation, audit reports, source repositories, and project information are available from the homepage. GitHub Pages serves the exported `404.html` for missing paths, with the suspension notice and a return link.
 
 ## Local development
 
@@ -29,11 +29,6 @@ GitHub Pages documentation: https://docs.github.com/en/pages/configuring-a-custo
 
 ## Local assets
 
-The public production CMS was read on 2026-11-27 for brand assets only. Original website baseline: `eBridgeCrosschain/ebridge-website` commit `78334335700697bcc992c893509b6b75daf9401c`. The retained palette and text are defined in `src/app`. The font files are from the original repository. The CMS images are copied into `public/brand` under descriptive filenames.
+The site was adapted from `eBridgeCrosschain/ebridge-website` at `78334335700697bcc992c893509b6b75daf9401c`. The public production CMS snapshot provides the frozen content in `src/content/home.json` and images in `public/brand/`. The original Poppins fonts and OFL license are in `public/font/`. Builds and page rendering use repository-local inputs.
 
-| Local asset | Original CMS file |
-| --- | --- |
-| logo.png | 39681842-aa88-40e2-b387-35ba6ef71463.png |
-| footer-logo.png | d8b1dc1a-7a75-486b-a274-4564d07f59c0.png |
-| hero-background.png | 1ff49ec2-da04-4853-ab9d-c202b122cea2.png |
-| favicon.png | f537b0bb-76f4-4b76-ab0e-4ce39c8e766c.png |
+[Original homepage content comparison](content-review.md)

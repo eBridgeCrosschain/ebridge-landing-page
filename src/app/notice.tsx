@@ -1,43 +1,27 @@
-import Image from 'next/image';
-
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
+import content from '../content/home.json';
+import { homePath } from '../content/paths';
+import { ResourceLinks } from '../components/site-chrome';
 
 export const notice = {
-  title: 'eBridge services suspended',
-  description: 'Due to a security incident and ongoing security risks, eBridge cross-chain services have been suspended.',
-  instruction: 'Do not initiate any cross-chain transfers.',
-  titleZh: 'eBridge 服务已暂停',
-  descriptionZh: '因安全事件及持续安全风险，跨链服务已暂停。',
-  instructionZh: '请勿继续发起跨链转账。',
+  title: 'Official hosted cross-chain service suspended',
+  description: 'Due to a security incident and ongoing security risks, the official hosted eBridge cross-chain service has been suspended.',
+  instruction: 'Do not initiate transfers through the official eBridge service.',
+  resources: 'The project code and documentation remain publicly available. Developers can review them and evaluate independent self-hosting under the applicable repository terms. Assess dependencies and security before operating any deployment. Do not rely on the former hosted backend.',
 };
 
-export default function ServiceNotice() {
+export default function ServiceNotice({ missingPage = false }: { missingPage?: boolean }) {
   return (
-    <div className="site-shell">
-      <header className="site-header">
-        <Image src={`${basePath}/brand/logo.png`} alt="eBridge" width={200} height={32} priority className="header-logo" />
-        <span className="header-status"><span aria-hidden="true" /> Service suspended</span>
-      </header>
-      <main className="hero">
-        <Image src={`${basePath}/brand/hero-background.png`} alt="" fill priority sizes="100vw" className="hero-art" />
-        <section className="notice" aria-labelledby="notice-title">
-          <h1 id="notice-title">{notice.title}</h1>
-          <p className="description">{notice.description}</p>
-          <div className="warning">
-            <span className="warning-icon" aria-hidden="true">!</span>
-            <strong>{notice.instruction}</strong>
-          </div>
-          <div className="translation" lang="zh-CN">
-            <h2>{notice.titleZh}</h2>
-            <p>{notice.descriptionZh}</p>
-            <p className="translation-warning">{notice.instructionZh}</p>
-          </div>
-        </section>
-      </main>
-      <footer className="site-footer">
-        <Image src={`${basePath}/brand/footer-logo.png`} alt="eBridge" width={142} height={32} />
-        <span>eBridge · Service suspension notice</span>
-      </footer>
-    </div>
+    <section className="service-notice page-container" id="service-status" tabIndex={-1} aria-labelledby="service-status-title">
+      {missingPage ? <h1 id="service-status-title">{notice.title}</h1> : <h2 id="service-status-title">{notice.title}</h2>}
+      {missingPage && <p>The requested page is unavailable.</p>}
+      <p>{notice.description} <strong>{notice.instruction}</strong></p>
+      <p>{notice.resources}</p>
+      <ResourceLinks links={[content.navigation[0].links[0], content.openSource[0]]} />
+      <div id="support" tabIndex={-1}>
+        <h3>Support</h3>
+        <p>The legacy support form is no longer offered on this site. See the <a href={content.navigation[0].links[1].url}>FAQ</a> for reference.</p>
+      </div>
+      {missingPage && <p><a className="brand-button" href={homePath}>Return to the eBridge website</a></p>}
+    </section>
   );
 }
