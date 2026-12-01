@@ -13,7 +13,7 @@ The comparison uses the original `ebridge-website` source at `78334335700697bcc9
 
 ## Navigation and footer
 
-- **Help Center** retains the original GitBook Documentation and FAQ links. Support now points to a local explanation and FAQ because continued service of the legacy contact form could not be verified.
+- **Help Center** retains the original GitBook Documentation and FAQ links. Support points to these resources for project information and common questions.
 - **Audit Report** retains both original Zellic PDF links, for aelf and EVM.
 - **Community** retains the original X and Telegram profile links. The footer retains both social icons and links.
 - **Legal** retains the original Terms of Service and Privacy Policy links.

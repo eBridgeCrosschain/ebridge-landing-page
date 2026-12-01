@@ -236,7 +236,6 @@ main:has(.service-notice > h1) .service-notice { margin-bottom: 64px; }
   :root { --page-gutter: 24px; }
   .site-header { flex-wrap: wrap; column-gap: 16px; row-gap: 8px; }
   .site-nav { flex: 1 1 100%; order: 1; }
-  .nav-group:last-child .link-list { inset-inline: 0 auto; }
   .hero { padding-top: 50px; padding-bottom: 200px; background-size: max(100%, 740px) auto; }
   .hero-action { margin-top: 56px; }
   .section { padding-block: 80px; }
