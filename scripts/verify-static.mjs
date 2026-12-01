@@ -25,7 +25,6 @@ const noticeText = [
   'Official hosted cross-chain service suspended',
   'Due to a security incident and ongoing security risks',
   'Do not initiate transfers through the official eBridge service.',
-  'Do not rely on the former hosted backend.',
 ];
 
 function checkUrl(rawUrl, file, ids, isAnchor = false) {

@@ -6,7 +6,6 @@ export const notice = {
   title: 'Official hosted cross-chain service suspended',
   description: 'Due to a security incident and ongoing security risks, the official hosted eBridge cross-chain service has been suspended.',
   instruction: 'Do not initiate transfers through the official eBridge service.',
-  resources: 'The project code and documentation remain publicly available. Developers can review them and evaluate independent self-hosting under the applicable repository terms. Assess dependencies and security before operating any deployment. Do not rely on the former hosted backend.',
 };
 
 export default function ServiceNotice({ missingPage = false }: { missingPage?: boolean }) {
@@ -15,7 +14,6 @@ export default function ServiceNotice({ missingPage = false }: { missingPage?: b
       {missingPage ? <h1 id="service-status-title">{notice.title}</h1> : <h2 id="service-status-title">{notice.title}</h2>}
       {missingPage && <p>The requested page is unavailable.</p>}
       <p>{notice.description} <strong>{notice.instruction}</strong></p>
-      <p>{notice.resources}</p>
       <ResourceLinks links={[content.navigation[0].links[0], content.openSource[0]]} />
       <div id="support" tabIndex={-1}>
         <h3>Support</h3>
