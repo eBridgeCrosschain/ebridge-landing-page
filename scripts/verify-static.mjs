@@ -19,7 +19,7 @@ assert.deepEqual(
   'original homepage content count changed',
 );
 const oldServices = /(?:^|[./])(?:app|cms|testcms|form|api)\.ebridge\.exchange(?:[/:?#]|$)/i;
-const bannedControls = /<(?:form|button|input|select|textarea|iframe|object|embed)\b|Launch App|Start Bridging|Connect Wallet/i;
+const bannedControls = /<(?:form|input|select|textarea|iframe|object|embed)\b|Launch App|Start Bridging|Connect Wallet/i;
 const noticeText = [
   'Our hosted cross-chain service is suspended.',
   'Official hosted cross-chain service suspended',
@@ -68,6 +68,10 @@ for (const file of files.filter((path) => path.endsWith('.html'))) {
   const ids = new Set(Array.from(markup.matchAll(/\bid="([^"]+)"/g), ([, id]) => id));
 
   for (const tag of markup.matchAll(/<([a-z][a-z0-9-]*)\b[^>]*>/gi)) {
+    if (tag[1] === 'button') {
+      assert.match(tag[0], /\btype="button"/, `${page}: unexpected submit control`);
+      assert.match(tag[0], /\bdata-ui-control="(?:navigation|carousel)"/, `${page}: unexpected interactive control`);
+    }
     for (const [, attribute, url] of tag[0].matchAll(/\s(src|href|srcset|poster|action)="([^"]+)"/gi)) {
       const candidates = attribute.toLowerCase() === 'srcset'
         ? url.split(',').map((item) => item.trim().split(/\s+/)[0])
