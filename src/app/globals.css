@@ -298,8 +298,8 @@ main:has(.service-notice > h1) .service-notice { margin-bottom: 64px; }
 .site-footer .page-container { width: 100%; max-width: 1080px; }
 .footer-content { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; padding-bottom: 36px; }
 .footer-main p { max-width: 288px; margin-top: 12px; color: #808080; font-size: 14px; line-height: 22px; }
-.footer-menus { display: flex; flex-wrap: wrap; gap: 90px; }
-.footer-menus nav { width: 120px; }
+.footer-menus { display: flex; flex-wrap: wrap; gap: clamp(24px, 5vw, 64px); max-width: 100%; }
+.footer-menus nav { width: max-content; min-width: 120px; max-width: 100%; }
 .footer-content h2 { margin: 0 0 12px; font-size: 16px; line-height: 24px; font-weight: 400; text-wrap: wrap; }
 .footer-content .link-list li + li { margin-top: 8px; }
 .footer-content .link-list a { display: block; padding: 0; color: #808080; font-size: 14px; line-height: 20px; text-decoration: none; }

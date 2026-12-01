@@ -168,6 +168,18 @@
     "title": "Ecosystem Partners",
     "items": [
       {
+        "name": "aelfScan",
+        "url": "https://aelfscan.io/",
+        "image": "/brand/site/aelfscan.png",
+        "hoverImage": "/brand/site/aelfscan-color.png"
+      },
+      {
+        "name": "TomorrowDAO",
+        "url": "https://tmrwdao.com/",
+        "image": "/brand/site/tmrwdao.png",
+        "hoverImage": "/brand/site/tmrwdao-color.png"
+      },
+      {
         "name": "Portkey",
         "url": null,
         "image": "/brand/site/portkey.png",
@@ -181,13 +193,13 @@
       },
       {
         "name": "ETransfer",
-        "url": "https://etransfer.exchange/",
+        "url": null,
         "image": "/brand/site/etransfer.png",
         "hoverImage": "/brand/site/etransfer-color.png"
       },
       {
         "name": "eForest",
-        "url": "https://www.eforest.finance/",
+        "url": null,
         "image": "/brand/site/forest.png",
         "hoverImage": "/brand/site/forest-color.png"
       },
@@ -198,22 +210,10 @@
         "hoverImage": "/brand/site/schrodinger-color.png"
       },
       {
-        "name": "TomorrowDAO",
-        "url": "https://tmrwdao.com/",
-        "image": "/brand/site/tmrwdao.png",
-        "hoverImage": "/brand/site/tmrwdao-color.png"
-      },
-      {
         "name": "AeFinder",
-        "url": "https://aefinder.io/",
+        "url": null,
         "image": "/brand/site/aefinder.png",
         "hoverImage": "/brand/site/aefinder-color.png"
-      },
-      {
-        "name": "aelfScan",
-        "url": "https://aelfscan.io/",
-        "image": "/brand/site/aelfscan.png",
-        "hoverImage": "/brand/site/aelfscan-color.png"
       }
     ]
   },
