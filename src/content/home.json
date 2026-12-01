@@ -53,12 +53,12 @@
           "url": "https://ebridge-exchange.gitbook.io/docs/about-ebridge/introduction"
         },
         {
-          "label": "FAQ",
-          "url": "https://ebridge-exchange.gitbook.io/docs/faq"
-        },
-        {
           "label": "Support",
           "url": "#support"
+        },
+        {
+          "label": "FAQ",
+          "url": "https://ebridge-exchange.gitbook.io/docs/faq"
         }
       ]
     },

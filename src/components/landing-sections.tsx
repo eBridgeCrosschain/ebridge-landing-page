@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import content from '../content/home.json';
 import { assetPath, statusPath } from '../content/paths';
+import { ChainCarousel } from './chain-carousel';
 
 export function Hero() {
   return (
@@ -34,17 +35,10 @@ export function FeatureCards() {
 
 export function ChainShowcase() {
   return (
-    <section className="page-container section chains" aria-labelledby="chains-title">
+    <section className="section chains" aria-labelledby="chains-title">
       <h2 id="chains-title">{content.chains.title}</h2>
       <p className="section-description">{content.chains.description}</p>
-      <ul className="chain-list">
-        {content.chains.items.map(({ name, icon }) => (
-          <li key={name}>
-            <Image src={assetPath(icon)} alt="" width={60} height={60} />
-            <span>{name}</span>
-          </li>
-        ))}
-      </ul>
+      <ChainCarousel items={content.chains.items} />
     </section>
   );
 }
@@ -92,7 +86,7 @@ export function Partners() {
           );
 
           return (
-            <li key={name}>
+            <li key={name} className="partner-item">
               {url ? <a href={url} aria-label={name}>{logo}</a> : <span role="img" aria-label={name}>{logo}</span>}
             </li>
           );
