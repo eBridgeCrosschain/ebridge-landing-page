@@ -19,7 +19,7 @@ export default function ServiceNotice({ missingPage = false }: { missingPage?: b
       <ResourceLinks links={[content.navigation[0].links[0], content.openSource[0]]} />
       <div id="support" tabIndex={-1}>
         <h3>Support</h3>
-        <p>The legacy support form is no longer offered on this site. See the <a href={content.navigation[0].links[1].url}>FAQ</a> for reference.</p>
+        <p>For project information and common questions, see the <a href={content.navigation[0].links[0].url}>Documentation</a> and <a href={content.navigation[0].links[1].url}>FAQ</a>.</p>
       </div>
       {missingPage && <p><a className="brand-button" href={homePath}>Return to the eBridge website</a></p>}
     </section>
